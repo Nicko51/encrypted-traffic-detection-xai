@@ -211,9 +211,18 @@ accuracy without independently labelled traffic.
 
 ### Dashboard screenshots
 
-Screenshots of the Overview, SHAP Explorer, Live Monitor and Robustness
-views can be added under `docs/screenshots/` after removing any personal
-or network-identifying information. No screenshots are included yet.
+#### Dashboard Overview
+![Dashboard Overview](docs/screenshots/overview.png)
+
+#### SHAP Explainability Explorer
+![SHAP Explorer](docs/screenshots/shap-explorer.png)
+
+#### Live Traffic Monitoring
+![Live Monitor](docs/screenshots/live-monitor.png)
+
+#### Robustness Analysis
+![Robustness Analysis](docs/screenshots/robustness.png)
+
 
 ## Technology stack
 
