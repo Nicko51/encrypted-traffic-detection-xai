@@ -212,16 +212,16 @@ accuracy without independently labelled traffic.
 ### Dashboard screenshots
 
 #### Dashboard Overview
-![Dashboard Overview](docs/screenshots/overview.png)
+![Dashboard Overview](./docs/screenshots/Overview.png)
 
 #### SHAP Explainability Explorer
-![SHAP Explorer](docs/screenshots/shap-explorer.png)
+![SHAP Explorer](./docs/screenshots/SHAP%20Explorer.png)
 
 #### Live Traffic Monitoring
-![Live Monitor](docs/screenshots/live-monitor.png)
+![Live Monitor](./docs/screenshots/Live%20Monitoring.png)
 
 #### Robustness Analysis
-![Robustness Analysis](docs/screenshots/robustness.png)
+![Robustness Analysis](./docs/screenshots/Robustness.png)
 
 
 ## Technology stack
