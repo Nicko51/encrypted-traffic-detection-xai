@@ -1,0 +1,6 @@
+Scenario,Accuracy,Precision,Recall,F1-Score,F1 Drop
+Baseline (no obfuscation),0.9794,0.9736,0.9221,0.9471,0.0
+Padding +0.5 SD,0.891,0.987,0.4606,0.6281,0.319
+Padding +1.0 SD,0.8588,0.7395,0.4528,0.5617,0.3855
+Timing jitter +0.5 SD,0.9703,0.9708,0.8777,0.9219,0.0252
+Timing jitter +1.0 SD,0.9707,0.9731,0.8775,0.9228,0.0243

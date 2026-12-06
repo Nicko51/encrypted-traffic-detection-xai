@@ -1,0 +1,4 @@
+cd C:\1-Gihan\Learning\encrypted_traffic_detection\dashboard
+python app.py
+
+http://localhost:5000

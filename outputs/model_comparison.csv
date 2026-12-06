@@ -1,0 +1,7 @@
+,Accuracy,Precision,Recall,F1,ROC-AUC,Train Time,Explainable
+XGBoost (CIC-IDS2018),0.9794,0.97,0.92,0.95,0.9901,1.3 min,YES (SHAP)
+LightGBM (CIC-IDS2018),0.9794,0.97,0.92,0.95,0.9898,0.6 min,YES (SHAP)
+MLP Baseline (CIC-IDS2018),0.98,0.99,0.96,0.97,0.9855,~8 min,NO (black-box)
+XGBoost (HIKARI-2021),0.9137,0.42,0.69,0.52,0.9465,7.8s,YES (SHAP)
+LightGBM (HIKARI-2021),0.92,0.43,0.68,0.52,0.9475,4.2s,YES (SHAP)
+MLP Baseline (HIKARI-2021),0.93,0.51,0.21,0.29,0.9459,57.6s,NO (black-box)
