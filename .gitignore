@@ -20,3 +20,10 @@ venv/
 Thumbs.db
 *.tmp
 # Keep model artifacts and research outputs unless explicitly excluded.
+
+# Private network capture and runtime files
+dashboard/runtime/
+dashboard/wifi_flows.csv
+dashboard/wifi_predictions.csv
+dashboard/wifi_test.pcap
+dashboard/live_test.csv
