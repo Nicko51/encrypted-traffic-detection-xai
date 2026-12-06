@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+# Local research datasets and captures
+/data/
+*.pcap
+*.pcapng
+*.log
+# Local configuration and temporary files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+# Keep model artifacts and research outputs unless explicitly excluded.

@@ -66,10 +66,10 @@ automatically capture every device's traffic on the network.
 
 ## Datasets
 
-  Dataset                 Flows      Benign   Malicious   Model features
-  ----------------- ----------- ----------- ----------- ----------------
-  CSE-CIC-IDS2018     6,659,532   5,329,008   1,330,524               76
-  HIKARI-2021           555,278     517,582      37,696               79
+| Dataset | Flows | Benign | Malicious | Model features |
+| --- | --- | --- | --- | --- |
+| CSE-CIC-IDS2018 | 6,659,532 | 5,329,008 | 1,330,524 | 76 |
+| HIKARI-2021 | 555,278 | 517,582 | 37,696 | 79 |
 
 ### Download sources
 
@@ -118,17 +118,11 @@ develops and evaluates a working detection artifact.
 ### Models
 
   -----------------------------------------------------------------------
-  Model                               Purpose
-  ----------------------------------- -----------------------------------
-  XGBoost                             Primary gradient-boosted tree
-                                      classifier
-
-  LightGBM                            Secondary gradient-boosted tree
-                                      classifier
-
-  MLP                                 Neural-network baseline with hidden
-                                      layers of 128, 64, and 32 neurons
-  -----------------------------------------------------------------------
+| Model | Purpose |
+| --- | --- |
+| XGBoost | Primary gradient-boosted tree classifier |
+| LightGBM | Secondary gradient-boosted tree classifier |
+| MLP | Neural-network baseline with hidden layers of 128, 64, and 32 neurons |
 
 The current classifier performs binary benign/malicious classification.
 It is not a validated multi-class attack-family classifier.
@@ -154,12 +148,12 @@ probabilities.
 
 Values are percentages.
 
-  Dataset           Model        Accuracy   Precision   Recall   F1-score   ROC-AUC
-  ----------------- ---------- ---------- ----------- -------- ---------- ---------
-  CSE-CIC-IDS2018   XGBoost         97.94       97.36    92.21      94.71     99.01
-  HIKARI-2021       XGBoost         91.37       42.00    69.00      52.00     94.65
-  HIKARI-2021       LightGBM        92.00       43.00    68.00      52.00     94.75
-  HIKARI-2021       MLP             93.00       51.00    21.00      29.00     94.59
+| Dataset | Model | Accuracy | Precision | Recall | F1-score | ROC-AUC |
+| --- | --- | --- | --- | --- | --- | --- |
+| CSE-CIC-IDS2018 | XGBoost | 97.94 | 97.36 | 92.21 | 94.71 | 99.01 |
+| HIKARI-2021 | XGBoost | 91.37 | 42.00 | 69.00 | 52.00 | 94.65 |
+| HIKARI-2021 | LightGBM | 92.00 | 43.00 | 68.00 | 52.00 | 94.75 |
+| HIKARI-2021 | MLP | 93.00 | 51.00 | 21.00 | 29.00 | 94.59 |
 
 On HIKARI-2021, the MLP has higher accuracy but much lower
 malicious-class recall and F1-score. This illustrates why accuracy alone
@@ -176,13 +170,13 @@ The project simulates changes to selected flow features:
 
 Recorded CSE-CIC-IDS2018 XGBoost F1-scores:
 
-  Condition                  F1-score
-  ------------------------ ----------
-  Baseline                     0.9471
-  Packet padding +0.5 SD       0.6281
-  Packet padding +1.0 SD       0.5617
-  Timing jitter +0.5 SD        0.9219
-  Timing jitter +1.0 SD        0.9228
+| Condition | F1-score |
+| --- | --- |
+| Baseline | 0.9471 |
+| Packet padding +0.5 SD | 0.6281 |
+| Packet padding +1.0 SD | 0.5617 |
+| Timing jitter +0.5 SD | 0.9219 |
+| Timing jitter +1.0 SD | 0.9228 |
 
 The model is more sensitive to the tested packet-padding changes than to
 the tested timing-jitter changes.
@@ -215,31 +209,37 @@ Therefore, the live Wi-Fi mode can display predictions and a
 malicious-flow rate, but it cannot calculate real-world detection
 accuracy without independently labelled traffic.
 
+### Dashboard screenshots
+
+Screenshots of the Overview, SHAP Explorer, Live Monitor and Robustness
+views can be added under `docs/screenshots/` after removing any personal
+or network-identifying information. No screenshots are included yet.
+
 ## Technology stack
 
-  Area               Tools
-  ------------------ ------------------------------------------------
-  Programming        Python
-  Data processing    pandas, NumPy
-  Machine learning   scikit-learn, XGBoost, LightGBM
-  Explainability     SHAP
-  Dashboard          Flask, Flask-SocketIO
-  Visualisation      Matplotlib, Chart.js
-  Packet capture     Npcap, Scapy
-  Flow extraction    CICFlowMeter
-  Notifications      plyer
-  Development        Anaconda, Jupyter Notebook, Visual Studio Code
+| Area | Tools |
+| --- | --- |
+| Programming | Python |
+| Data processing | pandas, NumPy |
+| Machine learning | scikit-learn, XGBoost, LightGBM |
+| Explainability | SHAP |
+| Dashboard | Flask, Flask-SocketIO |
+| Visualisation | Matplotlib, Chart.js |
+| Packet capture | Npcap, Scapy |
+| Flow extraction | CICFlowMeter |
+| Notifications | plyer |
+| Development | Anaconda, Jupyter Notebook, Visual Studio Code |
 
 ## Installation and execution
 
 ### 1. Clone the repository
 
 ``` bash
-git clone https://github.com/YOUR-GITHUB-USERNAME/encrypted-traffic-detection-xai.git
+git clone https://github.com/Nicko51/encrypted-traffic-detection-xai.git
 cd encrypted-traffic-detection-xai
 ```
 
-Replace `YOUR-GITHUB-USERNAME` with your GitHub username.
+Access to this private repository requires permission.
 
 ### 2. Create and activate a virtual environment
 
@@ -255,15 +255,15 @@ Windows PowerShell:
 
 ### 3. Install dependencies
 
-If the repository includes `requirements.txt`:
+Install the documented Python dependencies:
 
-``` bash
-pip install -r requirements.txt
+```bash
+python -m pip install -r requirements.txt
 ```
 
-If it does not, install the packages required by the source code and
-create a project-specific `requirements.txt`. Avoid blindly using a full
-Anaconda `pip freeze` output because it may include unrelated packages.
+The dependency list is based on the documented stack. Exact versions must
+be validated against the original research environment, especially for
+serialized models.
 
 ### 4. Prepare the datasets
 
@@ -273,14 +273,16 @@ files expected by `app.py` exist.
 
 ### 5. Start the dashboard
 
-Run this from the directory containing `app.py`:
+From the repository root, if the documented dashboard entry point is
+located in `dashboard/app.py`:
 
-``` bash
+```bash
+cd dashboard
 python app.py
 ```
 
-Open the local URL printed by Flask. If `app.py` is in a subfolder,
-first change into that folder.
+Open the local URL printed by Flask. Verify the entry point and relative
+data/model paths against the actual source code.
 
 ### 6. Real Wi-Fi mode
 

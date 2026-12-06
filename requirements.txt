@@ -1,0 +1,14 @@
+# Provisional dependencies based on README; verify with source and original environment.
+numpy
+pandas
+scikit-learn
+xgboost
+lightgbm
+shap
+Flask
+Flask-SocketIO
+matplotlib
+scapy
+plyer
+joblib
+jupyter
